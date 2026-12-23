@@ -1,0 +1,10 @@
+strict-stability-undecidable
+Copyright 2026 Toru Tanaka
+
+This product includes Lean 4 source code adapted from:
+- tomato414941/truth-mines (https://github.com/tomato414941/truth-mines),
+  commit c3d9c5342b8005abd34445013114083a27ce1202 (TruthMines/StrictStability/).
+- openai/math (https://github.com/openai/math), commit 0a7d702b, licensed under
+  the Apache License, Version 2.0, adapted into the 26 supporting modules under
+  StrictStabilityImpl/Core/NumberTheory/SingleFold/ (retaining their per-file
+  SPDX-License-Identifier: Apache-2.0 headers).

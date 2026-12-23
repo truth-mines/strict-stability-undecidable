@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StrictStability.radius_iff",
+    "StrictStability.halting_reduction",
+    "StrictStability.boundary_not_re",
+    "StrictStability.joint_spectral_radius_undecidable",
+    "StrictStability.strict_stability_undecidable"
+  ],
+  "definition_names": [
+    "StrictStability.Table",
+    "StrictStability.wordProd",
+    "StrictStability.StrictlyStable",
+    "StrictStability.ProductBounded",
+    "StrictStability.largestRow",
+    "StrictStability.jointSpectralRadius",
+    "StrictStability.fraction",
+    "StrictStability.table",
+    "StrictStability.halts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

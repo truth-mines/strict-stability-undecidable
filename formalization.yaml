@@ -1,0 +1,317 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Undecidability of Strict Stability for Finite Families of Rational Matrices (Blondel–Tsitsiklis / Jungers Open Problem, All-Dimensions Formulation)"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving that strict stability—equivalently,
+    the strict Rota–Strang joint spectral radius inequality `JSR(A) < 1`—is undecidable for
+    nonempty finite families of rational square matrices of positive dimension, even under the
+    uniform product-boundedness promise, and that the critical boundary `JSR(A) = 1` is not
+    recursively enumerable.
+    This resolves negatively the uniform all-dimensions formulation (Jungers 2009, §2.2.3, Open
+    Question 1) of the decidability problem raised as Open Problem 2 by Blondel and Tsitsiklis
+    (1999).
+    The proof combines three modular ingredients across 91 internal Lean modules:
+    (1) adapting a complex 2×2 folding identity and odd-order root-of-unity filter from Du
+    (hexagon:2612.02259v1) together with a coefficientwise scalar-descent argument over ℚ
+    (inspired by the Alpöge–Anonymous–Claude Lean proof suite) and a generalized Hankel inverse
+    to obtain a single pair of rational matrices whose products remain uniformly bounded while
+    enforcing arbitrarily long 2-adic paperfolding words;
+    (2) constructing a fixed bounded-speed multi-wire controller whose synchronized 2-adic clocks
+    simulate a universal counter machine (built via counter-machine compilation adapted from
+    openai/math commit 0a7d702b under Apache-2.0) with input `n` encoded by a periodic counter of
+    length `2^(2^n)`; and
+    (3) tensoring wire payloads over the controller's phase graph so that simultaneous extraction
+    and Tychonoff compactness equate non-decay with infinite non-halting runs, while finite-address
+    lookup makes the reduced-fraction matrix table map `n ↦ table(A_n)` primitive recursive.
+    `Challenge.lean` defines `Table`, `wordProd`, `StrictlyStable`, `ProductBounded`, `largestRow`,
+    `jointSpectralRadius`, `fraction`, `table`, and `halts` directly on Mathlib interfaces—all 9
+    explicitly audited in `comparator.json`—and states the 5 audited theorems `radius_iff`,
+    `halting_reduction`, `boundary_not_re`, `joint_spectral_radius_undecidable`, and
+    `strict_stability_undecidable`.
+    Scope boundary: the reduction keeps the number of matrices `k` fixed while the matrix
+    dimension `d_n` grows with `n`; the fixed-dimension decidability variant (fixed `(n, m)`)
+    remains open and out of scope. Background remarks on norm independence, the Berger–Wang
+    formula, semidecidability of `JSR(A) < 1`, and the non-constructive implication for the
+    rational Lagarias–Wang finiteness conjecture are external literature context not formalized
+    here.
+    `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the Apache-2.0 license across
+    91 internal modules under `StrictStabilityImpl/` with zero `sorry` outside Challenge.lean,
+    zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three
+    standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.OC
+    - math.DS
+    - math.LO
+  msc2020:
+    - "15A60"
+    - "03D35"
+    - "15A18"
+    - "93D05"
+sources:
+  - title: "Prove strict stability of finite rational matrix families is undecidable (TruthMines/StrictStability)"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/c3d9c5342b8005abd34445013114083a27ce1202/TruthMines/StrictStability"
+    location: "GitHub repository tomato414941/truth-mines, commit c3d9c5342b8005abd34445013114083a27ce1202 (PR #728, 2026-12-17)"
+    authors:
+      - Toru Tanaka
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      Upstream Lean 4.35.0 development by the same human sponsor and maintainer (Toru Tanaka,
+      ORCID 0009-0000-1892-9641) containing `TruthMines.StrictStability.Undecidable` (65 modules)
+      and its 26 supporting modules in `TruthMines/Core/NumberTheory/SingleFold/`. This standalone
+      submission packages that exact 91-module transitive closure into `StrictStabilityImpl/` under
+      Apache-2.0 licensing and isolates the 9 audited definitions and 5 audited theorems in
+      `Challenge.lean` for Palomar Comparator verification.
+  - title: "Undecidability of strict stability for finite families of rational matrices"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/8d61d7d50086dc0961f79da4481923595c40e082/papers/strict-stability-undecidable"
+    location: "Companion LaTeX manuscript in tomato414941/truth-mines, commit 8d61d7d50086dc0961f79da4481923595c40e082 (2026-12-17)"
+    authors:
+      - Toru Tanaka
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Companion mathematical manuscript documenting the proof, theorem-to-declaration map, trust
+      boundary, and scope limitations, prepared alongside the upstream formalization by the same
+      human sponsor and submitter (Toru Tanaka, ORCID 0009-0000-1892-9641).
+  - title: "A candidate counterexample to the finiteness conjecture for rational matrices"
+    type: other
+    id: "https://hexagonmath.org/2612.02259v1"
+    location: "Hexagon preprint hexagon:2612.02259v1 (December 2026)"
+    authors:
+      - Yuxuan Du
+    relationship: adapts
+    note: >-
+      Source of the complex 2×2 folding identity and odd-order root-of-unity filter adapted in
+      `StrictStabilityImpl/StrictStability/` to construct the finite-Hankel-rank rational
+      paperfolding matrix clock.
+  - title: "Three problems on the decidability and complexity of stability"
+    type: paper
+    id: "doi:10.1007/978-1-4471-0807-8_11"
+    location: "Open Problems in Mathematical Systems and Control Theory, Springer (1999), 45-51, Open Problem 2"
+    authors:
+      - Vincent D. Blondel
+      - John N. Tsitsiklis
+    relationship: background
+    note: >-
+      Poses Open Problem 2 asking for which matrix dimensions and family sizes the stability of all
+      infinite products (strict stability / `JSR(A) < 1`) is decidable. Our variable-dimension
+      reduction resolves the uniform all-dimensions formulation negatively while leaving fixed
+      dimensions open.
+  - title: "The Joint Spectral Radius: Theory and Applications"
+    type: book
+    id: "doi:10.1007/978-3-540-95980-9"
+    location: "Lecture Notes in Control and Information Sciences 385, Springer (2009), Section 2.2.3, Open Question 1"
+    authors:
+      - Raphaël Jungers
+    relationship: background
+    note: >-
+      States the uniform all-dimensions formulation of the strict stability decidability problem
+      `JSR(A) < 1` for finite families of rational matrices as Open Question 1 in Section 2.2.3.
+  - title: "The boundedness of all products of a pair of matrices is undecidable"
+    type: paper
+    id: "doi:10.1016/S0167-6911(00)00049-9"
+    location: "Systems & Control Letters 41(2) (2000), 135-140"
+    authors:
+      - Vincent D. Blondel
+      - John N. Tsitsiklis
+    relationship: background
+    note: >-
+      Proves undecidability of product boundedness and the weak inequality `JSR(A) ≤ 1` for pairs
+      of rational matrices, contrasting with the strict inequality `JSR(A) < 1` settled here.
+  - title: "The Lyapunov exponent and joint spectral radius of pairs of matrices are hard—when not impossible—to compute and to approximate"
+    type: paper
+    id: "doi:10.1007/BF01219774"
+    location: "Mathematics of Control, Signals, and Systems 10(1) (1997), 31-40"
+    authors:
+      - John N. Tsitsiklis
+      - Vincent D. Blondel
+    relationship: background
+    note: >-
+      Establishes foundational hardness and undecidability results for computing and approximating
+      the joint spectral radius of finite matrix families.
+  - title: "A note on the joint spectral radius"
+    type: paper
+    id: "doi:10.1016/S1385-7258(60)50046-1"
+    location: "Indagationes Mathematicae (Proceedings) 63 (1960), 379-381"
+    authors:
+      - Gian-Carlo Rota
+      - W. Gilbert Strang
+    relationship: background
+    note: >-
+      Introduces the joint spectral radius `limsup_{n → ∞} (max_{|w|=n} ‖A_w‖)^{1/n}` formalized in
+      `StrictStability.jointSpectralRadius`.
+  - title: "On the finiteness property for rational matrices"
+    type: paper
+    id: "doi:10.1016/j.laa.2007.07.007"
+    location: "Linear Algebra and its Applications 428(10) (2008), 2283-2295"
+    authors:
+      - Raphaël M. Jungers
+      - Vincent D. Blondel
+    relationship: background
+    note: >-
+      Analyzes the relationship between the rational finiteness property and algorithmic
+      decidability of the joint spectral radius threshold `JSR(A) < 1`.
+  - title: "Noncommutative Rational Series with Applications"
+    type: book
+    id: "doi:10.1017/CBO9780511760860"
+    location: "Encyclopedia of Mathematics and its Applications 137, Cambridge University Press (2010)"
+    authors:
+      - Jean Berstel
+      - Christophe Reutenauer
+    relationship: background
+    note: >-
+      Standard reference for finite-Hankel-rank realization of noncommutative rational series used
+      in constructing the rational matrix clock from the Galois-invariant rational trace series.
+related_formalizations:
+  - id: "https://github.com/tomato414941/truth-mines/tree/c3d9c5342b8005abd34445013114083a27ce1202/TruthMines/StrictStability"
+    relationship: adapts
+    note: >-
+      Upstream Lean 4.35.0 development in tomato414941/truth-mines (commit
+      c3d9c5342b8005abd34445013114083a27ce1202), carrying forward all 91 modules in the transitive
+      import closure of `TruthMines.StrictStability.Undecidable` into the standalone
+      `StrictStabilityImpl` library under Apache-2.0 licensing and exposing the 9 audited
+      definitions and 5 audited theorems in `Challenge.lean`.
+  - id: "https://github.com/openai/math/tree/0a7d702b"
+    relationship: builds-on
+    note: >-
+      The 26 supporting modules under `StrictStabilityImpl/Core/NumberTheory/SingleFold/`
+      (providing Mathlib-based counter-machine compilation via `RecursiveEnumeration` and its
+      transitive dependencies) were adapted from `openai/math` (commit `0a7d702b`, licensed under
+      Apache-2.0) into `TruthMines/Core/NumberTheory/SingleFold/` and are carried forward here
+      under Apache-2.0 with their per-file SPDX headers and attribution in `NOTICE`.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of the 9 audited definitions (`Table`,
+    `wordProd`, `StrictlyStable`, `ProductBounded`, `largestRow`, `jointSpectralRadius`,
+    `fraction`, `table`, `halts`) and 5 audited theorems (`radius_iff`, `halting_reduction`,
+    `boundary_not_re`, `joint_spectral_radius_undecidable`, `strict_stability_undecidable`) in
+    `Challenge.lean`, with zero `sorry` outside Challenge.lean, zero `native_decide`, zero
+    `_private` constants in Challenge.lean, and strictly the three standard Lean axioms
+    (`propext`, `Classical.choice`, `Quot.sound`). Out of scope: fixed-dimension `(n, m)`
+    decidability of strict stability, norm independence / Berger–Wang formula, semidecidability of
+    `JSR(A) < 1`, and the non-constructive implication for the rational finiteness conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
+        contributed across all stages: (1) mathematical proof discovery, Lean 4 formalization, and
+        companion manuscript drafting using OpenAI Codex, Google Gemini, and Anthropic Claude (as
+        recorded in tomato414941/truth-mines, TruthMines/StrictStability at commit
+        c3d9c5342b8005abd34445013114083a27ce1202 and papers/strict-stability-undecidable at commit
+        8d61d7d50086dc0961f79da4481923595c40e082; per-commit model identifiers were not logged
+        upstream); and (2) Antigravity agent sessions on 2026-12-23 carrying out standalone
+        Apache-2.0 packaging, namespace isolation of the 91-module transitive closure, `Challenge.lean`
+        specification extraction, live citation and Palomar Registry checks, deterministic hygiene
+        auditing, and mechanical preflight verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proof, checking that all 9 audited definitions and all 5 audited theorems in Solution.lean
+    match Challenge.lean using only the permitted standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`). Finite combinatorial checks (such as the 512 length-9 window inequalities in
+    `Windows.lean`) are verified inside the Lean kernel via `decide +kernel`. Literature searches
+    and prior-art checks are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Four modeling and scope details deserve explicit disclosure:
+    (1) Matrix serialization (`Table` and `table`): finite families `A : Fin k → Matrix (Fin d)
+    (Fin d) ℚ` are encoded as nested lists `List (List (List (ℤ × ℕ)))` of Mathlib reduced
+    numerator-denominator pairs `(q.num, q.den)`, using Mathlib's canonical `Primcodable` encoding
+    of `List`, `Prod`, `ℤ`, and `ℕ`. No behavior is specified on malformed tables or
+    product-unbounded families in `boundary_not_re` and `joint_spectral_radius_undecidable`.
+    (2) Choice of norm in `jointSpectralRadius`: `largestRow` uses the induced `ℓ_∞` (row-sum)
+    matrix norm and `limsup` over `ℕ`; `radius_iff` proves `jointSpectralRadius A < 1 ↔
+    StrictlyStable A` inside Lean, while equivalence with other matrix norms and the Berger–Wang
+    spectral-radius formula are standard external background not formalized here.
+    (3) Variable dimension: `halting_reduction` fixes the family cardinality `k > 0` while the
+    matrix dimension `d_n` varies with `n`. Accordingly, `joint_spectral_radius_undecidable` and
+    `strict_stability_undecidable` quantify over all positive `k` and `d` and resolve the uniform
+    all-dimensions formulation (Jungers 2009, §2.2.3, Open Question 1); the fixed-dimension
+    variant of Blondel–Tsitsiklis (1999) Open Problem 2 remains open and out of scope.
+    (4) Prior-art and external-context boundary: the non-constructive deduction of rational
+    counterexamples to the Lagarias–Wang finiteness conjecture is prose context not formalized in
+    Lean. Live checks against the Palomar Registry on 2026-12-23 found zero existing entries on
+    strict stability or the joint spectral radius; exhaustive verification of global priority
+    across all literature is not claimed.
+review:
+  status: unreviewed
+  notes: >-
+    No independent human mathematical peer review has been performed. Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming human verification of the mathematical
+    proof. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge
+    checking, and Palomar Comparator verification have been completed on the formal proof.
+alignment:
+  namespace: StrictStability
+  statements:
+    - source: "Ordered matrix product A_w = A_{w_0} ⋯ A_{w_{m-1}} along a finite switching word"
+      lean: "StrictStability.wordProd"
+      module: Challenge
+      status: definition
+    - source: "Uniform exponential stability (strict stability) of a finite rational matrix family"
+      lean: "StrictStability.StrictlyStable"
+      module: Challenge
+      status: definition
+    - source: "Uniform product boundedness of a finite rational matrix family"
+      lean: "StrictStability.ProductBounded"
+      module: Challenge
+      status: definition
+    - source: "Maximum induced ℓ_∞ (row-sum) norm among all length-n matrix products"
+      lean: "StrictStability.largestRow"
+      module: Challenge
+      status: definition
+    - source: "Rota–Strang (1960) joint spectral radius limsup_{n → ∞} (largestRow A n)^{1/n}"
+      lean: "StrictStability.jointSpectralRadius"
+      module: Challenge
+      status: definition
+    - source: "Canonical nested-list type for reduced-fraction rational matrix tables"
+      lean: "StrictStability.Table"
+      module: Challenge
+      status: definition
+    - source: "Reduced numerator-denominator pair (q.num, q.den) of a rational number"
+      lean: "StrictStability.fraction"
+      module: Challenge
+      status: definition
+    - source: "Canonical table serialization of a finite family of rational square matrices"
+      lean: "StrictStability.table"
+      module: Challenge
+      status: definition
+    - source: "Standard halting predicate on input 0 for unary partial recursive codes"
+      lean: "StrictStability.halts"
+      module: Challenge
+      status: definition
+    - source: "Equivalence of strict joint spectral radius bound JSR(A) < 1 and strict stability"
+      lean: "StrictStability.radius_iff"
+      module: Challenge
+      status: proved
+    - source: "Primitive recursive reduction from halting to strict stability of product-bounded rational matrix families (fixed k > 0)"
+      lean: "StrictStability.halting_reduction"
+      module: Challenge
+      status: proved
+    - source: "Non-recursive-enumerability of the critical boundary JSR(A) = 1 on product-bounded rational matrix families"
+      lean: "StrictStability.boundary_not_re"
+      module: Challenge
+      status: proved
+    - source: "Undecidability of JSR(A) < 1 under the product-boundedness promise (Jungers 2009 §2.2.3 Open Question 1)"
+      lean: "StrictStability.joint_spectral_radius_undecidable"
+      module: Challenge
+      status: proved
+    - source: "Undecidability of strict stability for nonempty finite families of rational square matrices"
+      lean: "StrictStability.strict_stability_undecidable"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib, the Lean 4 toolchain (Lean, Lake, and Palomar Comparator), and openai/math (commit 0a7d702b, Apache-2.0) for the counter-machine compilation modules adapted under StrictStabilityImpl/Core/NumberTheory/SingleFold/."

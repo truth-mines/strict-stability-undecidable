@@ -1,0 +1,25 @@
+{
+  "title": "Undecidability of Strict Stability for Finite Families of Rational Matrices (Blondel–Tsitsiklis / Jungers Open Problem, All-Dimensions Formulation)",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving that strict stability (equivalently, strict joint spectral radius bound JSR(A) < 1) is undecidable for nonempty finite families of rational square matrices, even under the uniform product-boundedness promise, and that the critical boundary JSR(A) = 1 is not recursively enumerable. Resolves the uniform all-dimensions formulation (Jungers 2009, Section 2.2.3, Open Question 1) of Blondel and Tsitsiklis (1999) Open Problem 2; the fixed-dimension variant remains open.",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "joint spectral radius",
+    "strict stability",
+    "undecidability",
+    "rational matrices",
+    "switched linear systems",
+    "Blondel-Tsitsiklis",
+    "Jungers",
+    "paperfolding",
+    "formal verification"
+  ]
+}
