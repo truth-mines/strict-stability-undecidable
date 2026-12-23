@@ -14,7 +14,9 @@ project:
     The proof combines three modular ingredients across 91 internal Lean modules:
     (1) adapting a complex 2×2 folding identity and odd-order root-of-unity filter from Du
     (hexagon:2612.02259v1) together with a coefficientwise scalar-descent argument over ℚ
-    (inspired by the Alpöge–Anonymous–Claude Lean proof suite) and a generalized Hankel inverse
+    (adapting the linear-functional argument in module `P.Elimination.W.WittEliminationScalarDescent`
+    of the Alpöge–Anonymous–Claude Lean proof suite from Witt-polynomial substitution to
+    word-indexed interpolation) and a generalized Hankel inverse
     to obtain a single pair of rational matrices whose products remain uniformly bounded while
     enforcing arbitrarily long 2-adic paperfolding words;
     (2) constructing a fixed bounded-speed multi-wire controller whose synchronized 2-adic clocks
@@ -188,6 +190,20 @@ related_formalizations:
       transitive dependencies) were adapted from `openai/math` (commit `0a7d702b`, licensed under
       Apache-2.0) into `TruthMines/Core/NumberTheory/SingleFold/` and are carried forward here
       under Apache-2.0 with their per-file SPDX headers and attribution in `NOTICE`.
+  - id: "https://github.com/1337isnot1337/alpoge-lean-deobfuscated/blob/42c14b6b850563f3ebbe22978c8aaa9965999cd9/Edition/P/Elimination/W/WittEliminationScalarDescent.lean"
+    relationship: adapts
+    note: >-
+      `StrictStabilityImpl/StrictStability/ScalarDescent.lean` adapts the coefficientwise
+      ℚ-linear-functional scalar-descent argument from module
+      `P.Elimination.W.WittEliminationScalarDescent` of the Alpöge–Anonymous–Claude Lean proof
+      suite (community reading edition pinned at commit `42c14b6b850563f3ebbe22978c8aaa9965999cd9`;
+      original verification archive by A. V. Sutherland pinned at
+      `https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14`).
+      Whereas the original module preserves substitution into a Witt polynomial under scalar
+      descent, `ScalarDescent.lean` applies the linear-functional projection coefficientwise to
+      word-indexed series on the free monoid so that left and right concatenation commute with the
+      functional, descending finite complex interpolation equations to rational interpolation on
+      the exact same finite sample set.
 status:
   scope: >-
     Complete sorry-free Lean 4.35.0 formalization of the 9 audited definitions (`Table`,
